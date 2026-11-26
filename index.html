@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Momen — Terms of Use</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #000000);
+            padding: 16px;
+            margin: 0;
+            line-height: 1.5;
+            font-size: 14px;
+        }
+        h2 {
+            margin-top: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .terms-box {
+            background-color: var(--tg-theme-secondary-bg-color, #f4f4f5);
+            border-radius: 12px;
+            padding: 14px 16px;
+            max-height: 62vh;
+            overflow-y: auto;
+            margin-bottom: 16px;
+        }
+        .terms-box p {
+            margin-top: 0;
+        }
+        .terms-box ol {
+            padding-left: 18px;
+            margin: 10px 0;
+        }
+        .terms-box li {
+            margin-bottom: 10px;
+        }
+        .responsibility {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(128, 128, 128, 0.2);
+            font-size: 13px;
+            color: var(--tg-theme-hint-color, #666666);
+        }
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .checkbox-row input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--tg-theme-button-color, #2481cc);
+            flex-shrink: 0;
+        }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            background-color: var(--tg-theme-button-color, #2481cc);
+            color: var(--tg-theme-button-text-color, #ffffff);
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+<h2 id="title">Пользовательское соглашение Momen</h2>
+
+<div class="terms-box" id="terms-content">
+    <p>Используя бота Momen, вы соглашаетесь со следующими условиями:</p>
+    <ol>
+        <li><strong>Запрет на коммерцию.</strong> Полный запрет на предложение любых платных услуг, эскорта, интима, продажи контента или рекламу сторонних ресурсов.</li>
+        <li><strong>Нулевая терпимость к спаму.</strong> Запрещены любые ссылки на сторонние чаты, боты, каналы или сайты.</li>
+        <li><strong>Финансовая чистота.</strong> Любые просьбы о переводе денег («на кофе», «на такси», «предоплата», «депозит») запрещены. Встречи проводятся на условиях «каждый платит за себя».</li>
+        <li><strong>Безопасность.</strong> Встречи назначаются только в общественных местах.</li>
+        <li><strong>Модерация.</strong> В сервисе работает автоматическая система мониторинга ключевых слов. При выявлении нарушений система блокирует доступ к боту перманентно.</li>
+    </ol>
+    <div class="responsibility">
+        <strong>Ваша ответственность:</strong><br>
+        В случае жалобы на нарушение правил модератор (или автоматическая система) принимает решение о блокировке. Факт подтверждения согласия при входе означает ваше полное согласие с данными правилами и отсутствие претензий в случае блокировки.
+    </div>
+</div>
+
+<label class="checkbox-row">
+    <input type="checkbox" id="agree-checkbox">
+    <span id="checkbox-label">Я прочитал(а) и принимаю условия соглашения</span>
+</label>
+
+<button class="btn" id="submit-btn" disabled>Продолжить</button>
+
+<script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    // Определяем язык из параметра ссылки (?lang=en или ?lang=ru)
+    const urlParams = new URLSearchParams(window.location.search);
+    const lang = urlParams.get('lang') || 'ru';
+
+    if (lang === 'en') {
+        document.documentElement.lang = 'en';
+        document.getElementById('title').innerText = 'Momen Terms of Use';
+        document.getElementById('terms-content').innerHTML = `
+                <p>By using the Momen bot, you agree to the following terms:</p>
+                <ol>
+                    <li><strong>No Commercial Activity.</strong> Offering any paid services, escort, intimate services, selling content, or advertising third-party resources is strictly prohibited.</li>
+                    <li><strong>Zero Tolerance for Spam.</strong> Any links to external chats, bots, channels, or websites are forbidden.</li>
+                    <li><strong>Financial Transparency.</strong> Any requests for money transfers ("for coffee", "for a taxi", "prepayment", "deposit") are prohibited. Meetups are held on a "split the bill / everyone pays for themselves" basis.</li>
+                    <li><strong>Safety.</strong> Meetups must only be arranged in public places.</li>
+                    <li><strong>Moderation.</strong> An automated keyword monitoring system operates within the service. If violations are detected, the system permanently blocks access to the bot.</li>
+                </ol>
+                <div class="responsibility">
+                    <strong>Your Responsibility:</strong><br>
+                    In the event of a rule violation report, a moderator (or the automated system) makes the decision to block the account. Confirming your agreement upon entry constitutes your full acceptance of these rules and waiver of any claims in the event of a ban.
+                </div>
+            `;
+        document.getElementById('checkbox-label').innerText = 'I have read and agree to the Terms of Use';
+        document.getElementById('submit-btn').innerText = 'Continue';
+    }
+
+    const checkbox = document.getElementById('agree-checkbox');
+    const submitBtn = document.getElementById('submit-btn');
+
+    checkbox.addEventListener('change', () => {
+        submitBtn.disabled = !checkbox.checked;
+    });
+
+    submitBtn.addEventListener('click', () => {
+        if (checkbox.checked) {
+            tg.sendData(JSON.stringify({ action: 'accept_terms', lang: lang }));
+            tg.close();
+        }
+    });
+</script>
+</body>
+</html>
