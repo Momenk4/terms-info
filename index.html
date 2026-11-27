@@ -101,7 +101,7 @@
     <span id="checkbox-label">Я прочитал(а) и принимаю условия соглашения</span>
 </label>
 
-<button class="btn" id="submit-btn" disabled>Продолжить</button>
+<button class="btn" id="submit-btn" onclick="acceptTerms()" disabled>Продолжить</button>
 
 <script>
     const tg = window.Telegram.WebApp;
@@ -140,12 +140,11 @@
         submitBtn.disabled = !checkbox.checked;
     });
 
-    submitBtn.addEventListener('click', () => {
+    function acceptTerms() {
         if (checkbox.checked) {
-            tg.sendData(JSON.stringify({ action: 'accept_terms', lang: lang }));
-            tg.close();
+            tg.sendData("accept_terms"); // отправит строку в бот и само закроет окно
         }
-    });
+    }
 </script>
 </body>
 </html>
