@@ -144,7 +144,9 @@
 
     function acceptTerms() {
         if (checkbox.checked) {
-            tg.sendData("accept_terms"); // отправит строку в бот и само закроет окно
+            const botUsername = "Momen_app_bot";
+            tg.openTelegramLink(`https://t.me{botUsername}?start=accept_terms`);
+            tg.close();
         }
     }
 </script>
