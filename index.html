@@ -146,7 +146,9 @@
         if (checkbox.checked) {
             const botUsername = "Momen_app_bot";
             tg.openTelegramLink(`https://t.me{botUsername}?start=accept_terms`);
-            tg.close();
+            setTimeout(() => {
+                tg.close();
+            }, 150);
         }
     }
 </script>
