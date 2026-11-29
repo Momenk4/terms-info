@@ -71,10 +71,6 @@
             cursor: pointer;
             transition: opacity 0.2s;
         }
-        .btn:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
     </style>
 </head>
 <body>
@@ -97,19 +93,18 @@
     </div>
 </div>
 
-<label class="checkbox-row">
+<label class="checkbox-row" id="checkbox-row">
     <input type="checkbox" id="agree-checkbox">
     <span id="checkbox-label">Я прочитал(а) и принимаю условия соглашения</span>
 </label>
 
-<button class="btn" id="submit-btn" onclick="acceptTerms()" disabled>Продолжить</button>
+<button class="btn" id="submit-btn" type="button">Продолжить</button>
 
 <script>
     const tg = window.Telegram.WebApp;
     tg.ready();
     tg.expand();
 
-    // Определяем язык из параметра ссылки (?lang=en или ?lang=ru)
     const urlParams = new URLSearchParams(window.location.search);
     const lang = urlParams.get('lang') || 'ru';
 
@@ -117,36 +112,45 @@
         document.documentElement.lang = 'en';
         document.getElementById('title').innerText = 'Momen Terms of Use';
         document.getElementById('terms-content').innerHTML = `
-                <p>By using the Momen bot, you agree to the following terms:</p>
-                <ol>
-                    <li><strong>No Commercial Activity.</strong> Offering any paid services, escort, intimate services, selling content, or advertising third-party resources is strictly prohibited.</li>
-                    <li><strong>Zero Tolerance for Spam.</strong> Any links to external chats, bots, channels, or websites are forbidden.</li>
-                    <li><strong>Financial Transparency.</strong> Any requests for money transfers ("for coffee", "for a taxi", "prepayment", "deposit") are prohibited. Meetups are held on a "split the bill / everyone pays for themselves" basis.</li>
-                    <li><strong>Safety.</strong> Meetups must only be arranged in public places.</li>
-                    <li><strong>Moderation.</strong> An automated keyword monitoring system operates within the service. If violations are detected, the system permanently blocks access to the bot.</li>
-                    <li><strong>Disclaimer of Liability.</strong> The service acts solely as a technical platform for finding company and does not conduct background, identity, or intent checks on users. The administration is not liable for the behavior, actions, damages, or consequences of offline meetings arranged via the bot. Users assume full responsibility for their personal safety, venue selection, and risk assessment.</li>
-                </ol>
-                <div class="responsibility">
-                    <strong>Your Responsibility:</strong><br>
-                    In the event of a rule violation report, a moderator (or the automated system) makes the decision to block the account. Confirming your agreement upon entry constitutes your full acceptance of these rules and waiver of any claims in the event of a ban.
-                </div>
-            `;
+            <p>By using the Momen bot, you agree to the following terms:</p>
+            <ol>
+                <li><strong>No Commercial Activity.</strong> Offering any paid services, escort, intimate services, selling content, or advertising third-party resources is strictly prohibited.</li>
+                <li><strong>Zero Tolerance for Spam.</strong> Any links to external chats, bots, channels, or websites are forbidden.</li>
+                <li><strong>Financial Transparency.</strong> Any requests for money transfers ("for coffee", "for a taxi", "prepayment", "deposit") are prohibited. Meetups are held on a "split the bill / everyone pays for themselves" basis.</li>
+                <li><strong>Safety.</strong> Meetups must only be arranged in public places.</li>
+                <li><strong>Moderation.</strong> An automated keyword monitoring system operates within the service. If violations are detected, the system permanently blocks access to the bot.</li>
+                <li><strong>Disclaimer of Liability.</strong> The service acts solely as a technical platform for finding company and does not conduct background, identity, or intent checks on users. The administration is not liable for the behavior, actions, damages, or consequences of offline meetings arranged via the bot. Users assume full responsibility for their personal safety, venue selection, and risk assessment.</li>
+            </ol>
+            <div class="responsibility">
+                <strong>Your Responsibility:</strong><br>
+                In the event of a rule violation report, a moderator (or the automated system) makes the decision to block the account. Confirming your agreement upon entry constitutes your full acceptance of these rules and waiver of any claims in the event of a ban.
+            </div>
+        `;
         document.getElementById('checkbox-label').innerText = 'I have read and agree to the Terms of Use';
         document.getElementById('submit-btn').innerText = 'Continue';
     }
 
     const checkbox = document.getElementById('agree-checkbox');
     const submitBtn = document.getElementById('submit-btn');
+    const checkboxRow = document.getElementById('checkbox-row');
 
-    checkbox.addEventListener('change', () => {
-        submitBtn.disabled = !checkbox.checked;
-    });
-
-    function acceptTerms() {
-        if (checkbox.checked) {
-            tg.close();
-        }
+    function updateButtonStyle() {
+        submitBtn.style.opacity = checkbox.checked ? '1' : '0.45';
     }
+    updateButtonStyle();
+
+    checkbox.addEventListener('change', updateButtonStyle);
+
+    submitBtn.addEventListener('click', () => {
+        if (!checkbox.checked) {
+            checkboxRow.style.color = '#e53935';
+            if (tg.HapticFeedback) {
+                tg.HapticFeedback.notificationOccurred('error');
+            }
+            return;
+        }
+        tg.close();
+    });
 </script>
 </body>
 </html>
